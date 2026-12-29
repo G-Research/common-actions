@@ -19,7 +19,7 @@ handle_error() {
     exit_message=$(echo "$ERROR_OUTPUT" | jq -r --exit-status 'if .errors | length == 1 then .errors[0].code else null end')
     if [ "$exit_message" = "already_exists" ] ; then
         HANDLE_OUTPUT="Did not create GitHub release because it already exists at this version."
-        RELEASE_ID="$(curl -L -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" -H "Bearer $GITHUB_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$TAG" | jq --raw-output --exit-status '.id')"
+        RELEASE_ID="$(curl -L -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" -H "Authorization: Bearer $GITHUB_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$TAG" | jq --raw-output --exit-status '.id')"
     else
         echo "Unexpected error output from curl: $(cat curl_output.json)"
         echo "JQ output: $(exit_message)"
